@@ -1,0 +1,79 @@
+/* src/components/TopBar.css */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+  background-color: #2c3e50;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  height: 65px;
+  position: relative; /* Added for z-index to work */
+  z-index: 1000; /* Ensures it stays on top of other content */
+  box-sizing: border-box; /* Ensures padding doesn't affect total width/height */
+}
+
+/* Add box-sizing to all elements for consistency */
+.top-bar *, .top-bar *::before, .top-bar *::after {
+  box-sizing: border-box;
+}
+
+/* Tiêu đề bên trái */
+.brand-title h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #ecf0f1;
+}
+
+/* Phần thông tin người dùng và nút logout bên phải */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #3498db;
+}
+
+.user-name {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Nút Đăng xuất */
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+}
+
+.logout-icon {
+  font-size: 1.1rem;
+}

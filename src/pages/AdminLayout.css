@@ -1,0 +1,70 @@
+/* --- Bố cục chính --- */
+.admin-layout {
+  display: flex;
+  /* Tính toán chiều cao còn lại của màn hình sau khi trừ đi TopBar (giả sử cao 65px) */
+  min-height: calc(100vh - 65px);
+}
+
+/* --- Thanh điều hướng bên trái (Sidebar) --- */
+.sidebar {
+  width: 260px; /* Chiều rộng cố định cho sidebar */
+  background-color: #34495e; /* Màu nền tối, sang trọng */
+  color: #ecf0f1; /* Màu chữ sáng */
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Ngăn sidebar bị co lại khi nội dung quá lớn */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Tiêu đề của Sidebar --- */
+.sidebar-header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #46627f; /* Đường kẻ ngăn cách tinh tế */
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+/* --- Khu vực chứa các link điều hướng --- */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+/* --- Kiểu cho từng link --- */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Khoảng cách giữa icon và chữ */
+  padding: 15px 20px;
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
+  border-left: 4px solid transparent; /* Chuẩn bị cho trạng thái active */
+}
+
+/* Hiệu ứng khi di chuột vào link */
+.sidebar-link:hover {
+  background-color: #46627f; /* Màu nền thay đổi khi hover */
+}
+
+/* Kiểu cho link đang được chọn (active) */
+.sidebar-link.active {
+  background-color: #2c3e50; /* Nền đậm hơn cho link active */
+  border-left-color: #3498db; /* Đường kẻ màu xanh để làm nổi bật */
+  font-weight: bold;
+}
+
+/* --- Khu vực nội dung chính --- */
+.admin-content {
+  flex-grow: 1; /* Chiếm hết không gian còn lại */
+  background-color: #ecf0f1; /* Màu nền sáng cho khu vực nội dung */
+  padding: 30px;
+  overflow-y: auto; /* Tự động có thanh cuộn nếu nội dung dài */
+}

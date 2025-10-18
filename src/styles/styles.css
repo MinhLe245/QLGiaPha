@@ -1,0 +1,229 @@
+/* --- FamilyTree Styles (Phiên bản Gọn Gàng Hơn) --- */
+
+/* 1. Nền ngoài được trả về màu trắng */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #ffffff;
+    padding: 40px 20px; /* <<< Giảm padding một chút */
+    min-height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* 2. Khung gia phả */
+.family-tree-container {
+    text-align: center;
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    padding: 30px; /* <<< Giảm padding */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    border: 1px solid #ddd;
+    max-width: 1800px; 
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+/* --- BỔ SUNG: STYLE CHO TIÊU ĐỀ H1 (Gọn hơn) --- */
+.family-tree-container h1 {
+    color: white;
+    font-size: 2.2rem; /* <<< Giảm kích thước */
+    font-weight: 700;
+    margin-bottom: 30px; /* <<< Giảm khoảng cách */
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    letter-spacing: 2px; /* <<< Giảm khoảng cách chữ */
+    text-transform: uppercase;
+    padding-bottom: 10px; /* <<< Giảm padding */
+    position: relative;
+    margin-top: 0;
+}
+.family-tree-container h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px; /* <<< Giảm chiều rộng */
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 2px;
+}
+
+/* Biến CSS để dễ tùy chỉnh */
+.tree {
+    display: inline-block;
+    min-width: 100%;
+    /* ... Các biến giữ nguyên ... */
+    --line-color: #555;
+    --male-border: #007bff;
+    --female-border: #e83e8c;
+    --couple-border: #4a90e2;
+    --couple-bg: rgba(255, 255, 255, 0.85);
+    --hover-bg: #ffffff;
+    --hover-border: #333;
+    --text-color: #212529;
+}
+
+.tree ul {
+    position: relative;
+    padding-top: 30px; /* <<< Giảm khoảng cách thế hệ */
+    display: flex;
+    justify-content: center;
+}
+
+.tree li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 30px 8px 0 8px; /* <<< Giảm mạnh khoảng cách giữa các nhánh */
+}
+
+/* --- VẼ ĐƯỜNG NỐI (Ngắn hơn) --- */
+.tree li::before, .tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 2px solid var(--line-color);
+    width: 50%;
+    height: 30px; /* <<< Giảm chiều dài đường nối */
+}
+.tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 2px solid var(--line-color);
+}
+.tree li:only-child::after, .tree li:only-child::before { display: none; }
+.tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+.tree li:last-child::before { border-right: 2px solid var(--line-color); border-radius: 0 5px 0 0; }
+.tree li:first-child::after { border-radius: 5px 0 0 0; }
+.tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 2px solid var(--line-color);
+    width: 0;
+    height: 30px; /* <<< Giảm chiều dài đường nối */
+}
+
+/* --- STYLE CHO KHUNG THÔNG TIN CÁ NHÂN (Nhỏ hơn) --- */
+.tree .member, .tree .couple {
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.tree .couple {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 10px; /* <<< Giảm bo góc */
+    padding: 10px 8px; /* <<< Giảm padding */
+    background-color: var(--couple-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tree .couple::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px; /* <<< Giảm chiều dài */
+    border-top: 2px solid #888;
+    z-index: 1;
+}
+
+.tree .member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px; /* <<< Giảm padding */
+    min-width: 120px; /* <<< GIẢM MẠNH CHIỀU RỘNG THẺ */
+    border: 2px solid transparent;
+    border-radius: 10px; /* <<< Giảm bo góc */
+    background-color: var(--couple-bg);
+}
+
+.member-avatar {
+    width: 60px; /* <<< GIẢM KÍCH THƯỚC AVATAR */
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white; /* <<< Giảm viền */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    margin-bottom: 8px; /* <<< Giảm khoảng cách */
+}
+
+.member-name {
+    font-weight: 600; /* <<< Giảm độ đậm */
+    font-size: 14px;  /* <<< GIẢM CỠ CHỮ */
+    color: var(--text-color);
+}
+
+.member-birth-year {
+    font-size: 12px; /* <<< GIẢM CỠ CHỮ */
+    color: #555;
+}
+
+/* --- HIỆU ỨNG VÀ MÀU SẮC --- */
+.tree li .member:hover,
+.tree li .couple:hover {
+    transform: translateY(-4px) scale(1.02); /* <<< Giảm hiệu ứng */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.tree .couple:hover {
+    border-color: var(--hover-border);
+    background-color: var(--hover-bg);
+}
+
+.tree .member.male { border-color: var(--male-border); }
+.tree .member.female { border-color: var(--female-border); }
+.tree .couple .member { 
+    border: none; 
+    box-shadow: none;
+    background-color: transparent;
+}
+/* Thêm vào file src/App.css */
+
+.interactive-tree-container {
+  position: relative; /* Cần thiết để định vị thanh công cụ */
+  width: 100%;
+  height: calc(100vh - 105px); /* Chiều cao còn lại sau khi trừ TopBar và padding */
+  overflow: hidden; /* Ẩn thanh cuộn mặc định */
+  background-color: #f8f9fa; /* Thêm màu nền để dễ nhìn */
+  border-radius: 8px;
+}
+
+.tools {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tools button {
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.tools button:hover {
+  background-color: #f1f1f1;
+  border-color: #999;
+}
